@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Связь и помощь | Техника, ПК и приоритетные обращения</title>
+<meta name="description" content="Помощь с ремонтом техники, инструментов и компьютеров. Почему закрыта личка и как оставить приоритетное обращение.">
+<meta name="theme-color" content="#f7f8fa">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M20.5 6.5a5.5 5.5 0 0 0-5.2 7.3l-8 8a2 2 0 1 0 2.9 2.9l8-8a5.5 5.5 0 0 0 7.3-5.2l-3 3-2.8-.7-.7-2.8 3-3a5.5 5.5 0 0 0-1.5-.5z' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<!--
+  ============================================================
+  НАСТРОЙКА САЙТА
+  ------------------------------------------------------------
+  Ссылки на DonationAlerts и Boosty находятся в разделе
+  «Шаг 2» — ищите в этом файле слово ВАШ_НИК и замените его
+  на свой ник (2 места).
+  Минимальная сумма поддержки указана в тексте как «100 ₽».
+  ============================================================
+-->
+
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --bg-2: #ffffff;
+    --panel: #ffffff;
+    --panel-2: #f0f2f5;
+    --line: #d4d9e1;
+    --line-soft: #e4e8ee;
+    --text: #14181f;
+    --muted: #424b57;
+    --dim: #66707f;
+    --accent: #1d4ed8;
+    --accent-hi: #1e40af;
+    --accent-soft: #eff4ff;
+    --ok: #166534;
+    --ok-bg: #f0fdf4;
+    --ok-line: #bbf7d0;
+    --bad: #991b1b;
+    --bad-bg: #fef2f2;
+    --bad-line: #fecaca;
+    --warn: #92400e;
+    --warn-bg: #fffbeb;
+    --body: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --radius: 12px;
+    --wrap: 1100px;
+    --text-scale: 1;
+  }
+
+  html.large-text {
+    --text-scale: 1.18;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0;
+    font-family: var(--body);
+    font-size: calc(18px * var(--text-scale));
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hi); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  strong { color: #0b0e13; font-weight: 700; }
+  code {
+    font-family: var(--mono); font-size: .88em;
+    background: var(--panel-2); border: 1px solid var(--line);
+    padding: 2px 7px; border-radius: 6px; color: var(--text);
+  }
+  .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+  .icon { width: 1.05em; height: 1.05em; flex: none; }
+
+  /* ---------- header ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap {
+    display: flex; align-items: center; gap: 16px;
+    min-height: 68px; padding-block: 8px; flex-wrap: wrap;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--text);
+    font-weight: 700; font-size: calc(18px * var(--text-scale));
+  }
+  .brand:hover { color: var(--accent); }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .brand-mark svg { width: 20px; height: 20px; }
+  .nav { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+  .nav a {
+    color: var(--muted); text-decoration: none;
+    font-size: calc(15.5px * var(--text-scale)); font-weight: 500;
+    padding: 8px 12px; border-radius: 8px;
+  }
+  .nav a:hover { color: var(--text); background: var(--panel-2); }
+  .nav-cta {
+    color: #ffffff !important; background: var(--accent) !important;
+    font-weight: 600 !important;
+  }
+  .nav-cta:hover { background: var(--accent-hi) !important; }
+  .font-toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--body); font-size: calc(14.5px * var(--text-scale)); font-weight: 600;
+    color: var(--text); background: var(--panel-2);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 12px; cursor: pointer;
+  }
+  .font-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .font-toggle[aria-pressed="true"] {
+    background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
+  }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 60px 0 56px; }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 44px; align-items: start;
+  }
+  .eyebrow {
+    font-size: calc(15.5px * var(--text-scale)); font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  h1, h2, h3 { color: #0f131a; margin: 0; line-height: 1.25; }
+  h1 { font-size: calc(clamp(30px, 4.2vw, 46px) * var(--text-scale)); font-weight: 700; }
+  .lede {
+    font-size: calc(19.5px * var(--text-scale));
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 60ch;
+    margin: 20px 0 28px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font-family: var(--body); font-weight: 600; font-size: calc(16.5px * var(--text-scale));
+    padding: 14px 22px; border-radius: 10px;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--accent); color: #ffffff; }
+  .btn-primary:hover { background: var(--accent-hi); color: #ffffff; }
+  .btn-ghost { background: #ffffff; color: var(--text); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn .icon { width: 19px; height: 19px; }
+
+  .status {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .status-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: calc(15.5px * var(--text-scale)); font-weight: 600;
+    color: var(--muted);
+    padding-bottom: 14px; margin-bottom: 4px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .clock { font-family: var(--mono); color: var(--text); font-weight: 600; }
+  .status-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: calc(16.5px * var(--text-scale));
+  }
+  .status-row:last-of-type { border-bottom: 0; }
+  .status-row span:first-child { color: var(--text); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: calc(14.5px * var(--text-scale)); font-weight: 600;
+    padding: 4px 12px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .pill-off { color: var(--bad); background: var(--bad-bg); border: 1px solid var(--bad-line); }
+  .pill-night { color: var(--warn); background: var(--warn-bg); border: 1px solid #fde68a; }
+  .pill-on { color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-line); }
+  .status-foot {
+    margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-soft);
+    font-size: calc(15.5px * var(--text-scale)); line-height: 1.55; color: var(--muted);
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  .section-head { margin-bottom: 30px; max-width: 72ch; }
+  .section-label {
+    font-size: calc(15px * var(--text-scale)); font-weight: 700; color: var(--accent);
+    margin-bottom: 6px;
+  }
+  h2 { font-size: calc(clamp(25px, 3.2vw, 34px) * var(--text-scale)); font-weight: 700; }
+  .section-sub {
+    color: var(--muted); font-size: calc(18px * var(--text-scale));
+    line-height: 1.65; margin: 12px 0 0; max-width: 66ch;
+  }
+
+  /* story */
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 44px; }
+  .story-grid p { margin: 0; color: var(--text); font-size: calc(18px * var(--text-scale)); line-height: 1.7; max-width: 58ch; }
+  .quote {
+    grid-column: 1 / -1;
+    margin: 8px 0 0;
+    padding: 24px 28px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-weight: 600;
+    font-size: calc(19.5px * var(--text-scale)); line-height: 1.55;
+    color: var(--text);
+  }
+  .quote small {
+    display: block; margin-top: 8px;
+    font-size: calc(17px * var(--text-scale)); font-weight: 400; line-height: 1.6; color: var(--muted);
+  }
+
+  /* help */
+  .help-grid {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px;
+  }
+  .tile {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px;
+  }
+  .tile-ico {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .tile-ico svg { width: 22px; height: 22px; }
+  .tile h3 { font-size: calc(19px * var(--text-scale)); font-weight: 700; margin-bottom: 8px; }
+  .tile p { margin: 0; color: var(--muted); font-size: calc(17px * var(--text-scale)); line-height: 1.65; }
+  .tile ul { margin: 12px 0 0; padding-left: 20px; }
+  .tile li {
+    margin-bottom: 8px;
+    color: var(--text); font-size: calc(17px * var(--text-scale)); line-height: 1.6;
+  }
+  .t-wide { grid-column: span 7; }
+  .t-narrow { grid-column: span 5; }
+  .t-third { grid-column: span 4; }
+
+  .limits {
+    margin-top: 22px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  }
+  .limits-col {
+    padding: 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+  }
+  .limits-col h3 {
+    display: flex; align-items: center; gap: 10px;
+    font-size: calc(18.5px * var(--text-scale)); margin-bottom: 16px;
+  }
+  .limits-col h3 .icon { width: 21px; height: 21px; }
+  .limits-yes { background: var(--ok-bg); border-color: var(--ok-line); }
+  .limits-yes h3 { color: var(--ok); }
+  .limits-no { background: var(--bad-bg); border-color: var(--bad-line); }
+  .limits-no h3 { color: var(--bad); }
+  .limits ul { margin: 0; padding: 0; list-style: none; }
+  .limits li {
+    display: flex; gap: 12px; margin-bottom: 14px;
+    font-size: calc(17px * var(--text-scale)); line-height: 1.65; color: var(--text);
+  }
+  .limits li:last-child { margin-bottom: 0; }
+  .limits li .icon { width: 19px; height: 19px; margin-top: 4px; }
+  .limits-yes li .icon { color: var(--ok); }
+  .limits-no li .icon { color: var(--bad); }
+
+  /* describe */
+  .plain-list {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  }
+  .check {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+  }
+  .check h3 { font-size: calc(18.5px * var(--text-scale)); margin-bottom: 8px; line-height: 1.35; }
+  .check p { margin: 0; font-size: calc(17px * var(--text-scale)); line-height: 1.65; color: var(--muted); }
+
+  .guides { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+  details.guide {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  details.guide[open] { border-color: var(--accent); }
+  details.guide summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: flex; align-items: center; gap: 14px;
+    padding: 18px 20px;
+    font-weight: 600; font-size: calc(17px * var(--text-scale)); color: var(--text);
+  }
+  details.guide summary::-webkit-details-marker { display: none; }
+  details.guide summary .tile-ico { width: 38px; height: 38px; margin: 0; border-radius: 10px; }
+  details.guide summary .tile-ico svg { width: 20px; height: 20px; }
+  details.guide summary .chev {
+    margin-left: auto; width: 20px; height: 20px; color: var(--accent);
+    transition: transform .2s ease;
+  }
+  details.guide[open] summary .chev { transform: rotate(180deg); }
+  details.guide summary:hover { color: var(--accent); }
+  .guide-body {
+    padding: 0 22px 22px;
+    font-size: calc(16.5px * var(--text-scale)); line-height: 1.65; color: var(--text);
+  }
+  .guide-body p { margin: 0 0 12px; }
+  .guide-body ul { margin: 0; padding-left: 20px; }
+  .guide-body li { margin-bottom: 10px; }
+
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+  .example {
+    border-radius: var(--radius); padding: 22px 24px; font-size: calc(17px * var(--text-scale));
+  }
+  .example-label {
+    display: flex; align-items: center; gap: 8px;
+    font-size: calc(15.5px * var(--text-scale)); font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .example-label .icon { width: 18px; height: 18px; }
+  .example blockquote {
+    margin: 0 0 14px; font-size: calc(16.5px * var(--text-scale)); line-height: 1.65;
+    color: var(--text);
+  }
+  .example p { margin: 0; font-size: calc(16px * var(--text-scale)); line-height: 1.6; }
+  .example-bad { background: var(--bad-bg); border: 1px solid var(--bad-line); }
+  .example-bad .example-label, .example-bad p { color: var(--bad); }
+  .example-good { background: var(--ok-bg); border: 1px solid var(--ok-line); }
+  .example-good .example-label, .example-good p { color: var(--ok); }
+
+  /* builder */
+  .builder { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
+  .form {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 28px;
+  }
+  .progress-status {
+    margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px solid var(--line-soft);
+    font-size: calc(16px * var(--text-scale)); font-weight: 600; color: var(--muted);
+  }
+  .progress-status.done { color: var(--ok); }
+
+  .field { margin-bottom: 22px; }
+  .field:last-child { margin-bottom: 0; }
+  .field label {
+    display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap;
+    font-weight: 600; font-size: calc(17px * var(--text-scale)); line-height: 1.45;
+    color: var(--text); margin-bottom: 8px;
+  }
+  .req { color: var(--bad); }
+  .opt { font-size: calc(14.5px * var(--text-scale)); font-weight: 400; color: var(--dim); }
+  .hint { font-size: calc(15.5px * var(--text-scale)); line-height: 1.6; color: var(--muted); margin: 0 0 10px; }
+  .input {
+    width: 100%;
+    font: inherit; font-size: calc(17px * var(--text-scale)); line-height: 1.55; color: var(--text);
+    background: #ffffff;
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .input::placeholder { color: var(--dim); }
+  .input:hover { border-color: #9aa3b2; }
+  .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29,78,216,.15); }
+  textarea.input { resize: vertical; min-height: 116px; }
+  select.input {
+    appearance: none; -webkit-appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%231d4ed8' stroke-width='2'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+    padding-right: 40px;
+  }
+  .field.invalid .input { border-color: var(--bad); }
+  .err { display: none; margin-top: 7px; font-size: calc(15px * var(--text-scale)); color: var(--bad); }
+  .field.invalid .err { display: block; }
+  .cloud-links { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: calc(15px * var(--text-scale)); font-weight: 600; color: var(--text); text-decoration: none;
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip .icon { width: 16px; height: 16px; color: var(--accent); }
+
+  .ticket-wrap { position: sticky; top: 92px; }
+  .ticket {
+    background: #ffffff;
+    color: var(--text);
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .ticket-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    padding-bottom: 14px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: calc(14.5px * var(--text-scale)); font-weight: 600;
+    color: var(--muted);
+  }
+  .ticket-head b {
+    display: block;
+    font-size: calc(19px * var(--text-scale)); color: var(--text); margin-top: 2px;
+  }
+  .stamp {
+    font-size: calc(13.5px * var(--text-scale)); font-weight: 600;
+    color: var(--accent); background: var(--accent-soft);
+    border: 1px solid #bfdbfe; border-radius: 6px;
+    padding: 4px 10px; white-space: nowrap;
+  }
+  .preview {
+    min-height: 150px;
+    font-size: calc(17px * var(--text-scale)); line-height: 1.65;
+    white-space: pre-wrap; word-break: break-word;
+    color: var(--text);
+  }
+  .preview.empty { color: var(--dim); }
+  .ticket-meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line-soft);
+    font-size: calc(15px * var(--text-scale)); color: var(--muted);
+  }
+  .counter b { color: var(--text); }
+  .counter.warn b { color: var(--warn); }
+  .counter.over b { color: var(--bad); }
+  .ticket-actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 16px; }
+  .ticket-actions .btn { width: 100%; }
+  .btn-icon { padding: 14px; }
+  .btn.copied { background: var(--ok); color: #ffffff; }
+  .toast {
+    min-height: 24px; margin-top: 12px;
+    font-size: calc(16px * var(--text-scale)); line-height: 1.55; color: var(--muted);
+  }
+  .toast.bad { color: var(--bad); }
+  .toast.good { color: var(--ok); }
+
+  /* pay */
+  .pay {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px;
+  }
+  .steps { margin: 0; padding: 0; list-style: none; }
+  .steps li {
+    display: flex; gap: 14px; align-items: flex-start;
+    margin-bottom: 18px; font-size: calc(17.5px * var(--text-scale)); line-height: 1.6; color: var(--text);
+  }
+  .steps li:last-child { margin-bottom: 0; }
+  .step-num {
+    flex: none;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-size: calc(15px * var(--text-scale)); font-weight: 700;
+    color: #ffffff; background: var(--accent);
+    margin-top: 2px;
+  }
+  .services { display: grid; gap: 14px; }
+  .service {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 22px; border-radius: 12px;
+    text-decoration: none; color: #ffffff;
+  }
+  .service:hover { color: #ffffff; opacity: .94; }
+  .service-da { background: #c2410c; }
+  .service-boosty { background: #b91c1c; }
+  .service-logo {
+    width: 46px; height: 46px; border-radius: 10px;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.2);
+    font-weight: 700; font-size: calc(16px * var(--text-scale));
+  }
+  .service-text b { display: block; font-size: calc(18px * var(--text-scale)); }
+  .service-text span { font-size: calc(15px * var(--text-scale)); opacity: .95; }
+  .service .arrow { margin-left: auto; width: 22px; height: 22px; }
+  .pay-note { margin: 16px 0 0; font-size: calc(15.5px * var(--text-scale)); line-height: 1.6; color: var(--muted); }
+
+  footer {
+    padding: 36px 0 52px;
+    border-top: 1px solid var(--line);
+    color: var(--muted); font-size: calc(16px * var(--text-scale));
+  }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1000px) {
+    .nav a:not(.nav-cta) { display: none; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .status { max-width: 560px; }
+    .builder { grid-template-columns: 1fr; }
+    .ticket-wrap { position: static; }
+    .pay { grid-template-columns: 1fr; padding: 28px; }
+    .t-wide, .t-narrow, .t-third { grid-column: span 12; }
+  }
+  @media (max-width: 680px) {
+    body { font-size: calc(17px * var(--text-scale)); }
+    .wrap { width: min(var(--wrap), 100% - 28px); }
+    .hero { padding: 40px 0 36px; }
+    section { padding: 48px 0; }
+    .story-grid, .plain-list, .guides, .compare, .limits { grid-template-columns: 1fr; }
+    .form { padding: 20px 16px; }
+    .pay { padding: 22px 16px; }
+    .brand span { display: none; }
+    .hero-actions .btn { flex: 1 1 auto; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><svg><use href="#i-wrench"/></svg></span>
+      <span>Связь и помощь</span>
+    </a>
+    <nav class="nav" aria-label="Разделы страницы">
+      <a href="#why">Почему так</a>
+      <a href="#help">С чем помогаю</a>
+      <a href="#describe">Как описать</a>
+      <a href="#pay">Поддержка</a>
+      <a href="#request" class="nav-cta">Собрать заявку</a>
+    </nav>
+    <button type="button" class="font-toggle" id="fontToggle" aria-pressed="false">
+      Крупный текст
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Ремонт техники, компьютеры и советы</div>
+        <h1>Почему закрыта личка и&nbsp;как со&nbsp;мной связаться</h1>
+        <p class="lede">Привет! Если вы здесь, значит, вам нужна моя помощь или совет. Ниже — честно о том, почему я перестал отвечать на звонки и сообщения, и как теперь до меня достучаться.</p>
+        <div class="hero-actions">
+          <a href="#request" class="btn btn-primary">Собрать заявку <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="#why" class="btn btn-ghost">Почему так <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+        </div>
+      </div>
+
+      <aside class="status" aria-label="Текущий режим связи">
+        <div class="status-head">
+          <span>Режим связи</span>
+          <span class="clock" id="clock">--:--</span>
+        </div>
+        <div class="status-row"><span>Личные сообщения</span><span class="pill pill-off">закрыты</span></div>
+        <div class="status-row"><span>Звонки</span><span class="pill pill-off">не принимаю</span></div>
+        <div class="status-row"><span>Когда отвечаю</span><span class="pill pill-night">ночью, после смены</span></div>
+        <div class="status-row"><span>Приоритетные обращения</span><span class="pill pill-on">открыты</span></div>
+        <div class="status-foot">Обращение через поддержку от 100 ₽ — вопрос с описанием и контактом приходит мне напрямую.</div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">Почему так</div>
+        <h2>Объясню честно</h2>
+      </div>
+      <div class="story-grid">
+        <p>Многие спрашивают, почему я перестал отвечать на звонки и сообщения в мессенджерах. Сейчас у меня непростой период в жизни — <strong>по семейным обстоятельствам серьёзно нужны деньги</strong>, поэтому приходится очень много работать.</p>
+        <p>На основной работе действует строгий запрет на телефоны, смены затягиваются, и домой я возвращаюсь глубоко за полночь — часто к часу ночи. В таком ритме физически невозможно разгребать десятки бесплатных вопросов и звонков.</p>
+        <blockquote class="quote">
+          Поэтому я перевёл связь в формат приоритетных обращений через поддержку.
+          <small>Вы помогаете мне в трудный момент, а я, насколько хватает сил и времени после смены, вдумчиво разбираю ваш вопрос.</small>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section id="help">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">Помощь</div>
+        <h2>С чем я помогаю и как это работает</h2>
+        <p class="section-sub">Не только ремонт техники, но и компьютеры.</p>
+      </div>
+
+      <div class="help-grid">
+        <article class="tile t-wide">
+          <div class="tile-ico" aria-hidden="true"><svg><use href="#i-wrench"/></svg></div>
+          <h3>Ремонт техники и инструментов</h3>
+          <p>Помогаю разобраться с поломками различной техники и инструментов: подскажу вероятную причину, куда смотреть и что проверить.</p>
+        </article>
+        <article class="tile t-narrow">
+          <div class="tile-ico" aria-hidden="true"><svg><use href="#i-monitor"/></svg></div>
+          <h3>Компьютеры</h3>
+          <ul>
+            <li>что-то настроить</li>
+            <li>найти нужное решение или программу</li>
+            <li>постараться восстановить работу системы или файлов</li>
+            <li>подсказать по задаче</li>
+          </ul>
+        </article>
+        <article class="tile t-third">
+          <div class="tile-ico" aria-hidden="true"><svg><use href="#i-heart"/></svg></div>
+          <h3>Поддержка — вклад в моё время</h3>
+          <p>И помощь моей семье. Вы помогаете финансово в трудный момент, а я вдумчиво разбираю ваш вопрос.</p>
+        </article>
+        <article class="tile t-third">
+          <div class="tile-ico" aria-hidden="true"><svg><use href="#i-filter"/></svg></div>
+          <h3>Фильтр от пустых разговоров</h3>
+          <p>Символическая сумма отсекает тех, кто просто хочет поболтать, и оставляет тех, кому реально нужно решить проблему.</p>
+        </article>
+        <article class="tile t-third">
+          <div class="tile-ico" aria-hidden="true"><svg><use href="#i-moon"/></svg></div>
+          <h3>От 100 ₽ — за ночное время</h3>
+          <p>Это благодарность за разбор вашего вопроса. Если задача объёмная и требует многочасовой возни — обсудим отдельно, когда спишемся.</p>
+        </article>
+      </div>
+
+      <div class="limits">
+        <div class="limits-col limits-yes">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Что я сделаю</h3>
+          <ul>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Подскажу вероятную причину поломки и на что обратить внимание, <strong>чтобы вас не обманули в сервисе</strong>.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Если в процессе разбора выявится сложная поломка или сложная пайка — <strong>я сразу честно скажу, что не берусь за такой ремонт</strong>.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Объёмную задачу обсудим отдельно, без сюрпризов.</span></li>
+          </ul>
+        </div>
+        <div class="limits-col limits-no">
+          <h3><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Границы помощи — честно на берегу</h3>
+          <ul>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>Сложной пайкой и особо сложными ремонтами я пока не занимаюсь. Если в процессе разбора выявится такая поломка, сразу честно скажу, что за такой ремонт не берусь.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>Не смогу физически заменить деталь или экран на расстоянии.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span>Не занимаюсь взломом чужих аккаунтов и обходом паролей чужих устройств.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESCRIBE -->
+  <section id="describe">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">Описание</div>
+        <h2>Как правильно описать задачу</h2>
+        <p class="section-sub">Даже если вы не разбираетесь в технике. Я отвечаю ночью после смены, и у меня нет времени вытягивать подробности наводящими вопросами — поэтому <strong>опишите задачу сразу по фактам</strong>. Пишите простыми словами, но ответьте на четыре пункта:</p>
+      </div>
+
+      <ul class="plain-list">
+        <li class="check">
+          <h3>Что за вещь или компьютер?</h3>
+          <p>Ноутбук или системный блок, марка и модель с наклейки на корпусе, какая Windows или какая программа.</p>
+        </li>
+        <li class="check">
+          <h3>Что происходит и после чего началось?</h3>
+          <p>Например: упало, залили, отключили свет, само перестало включаться, обновилась система, выскочило окно с ошибкой.</p>
+        </li>
+        <li class="check">
+          <h3>Фото или короткое видео через диск</h3>
+          <p>Яндекс Диск, Google Диск или любой другой. <strong>Обязательно откройте доступ</strong> и проверьте, что ссылка реально открывается.</p>
+        </li>
+        <li class="check">
+          <h3>Куда вам ответить?</h3>
+          <p>Обязательно оставьте рабочий ник в Telegram, номер WhatsApp или почту.</p>
+        </li>
+      </ul>
+
+      <div class="guides">
+        <details class="guide">
+          <summary>
+            <span class="tile-ico" aria-hidden="true"><svg><use href="#i-camera"/></svg></span>
+            Шпаргалка: как сделать понятное фото или видео
+            <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="guide-body">
+            <ul>
+              <li><strong>Два кадра лучше одного:</strong> снимите общий вид (весь прибор или экран целиком) и крупный план (само место поломки, разъём, окно ошибки или наклейку с моделью).</li>
+              <li><strong>Экран компьютера:</strong> не нужно искать программы для записи экрана — просто сфотографируйте монитор чётко на телефон, чтобы читался текст ошибки.</li>
+              <li><strong>Если проблема «плавающая» или есть странный звук:</strong> запишите короткое видео на 10–15 секунд со звуком.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="guide">
+          <summary>
+            <span class="tile-ico" aria-hidden="true"><svg><use href="#i-cloud"/></svg></span>
+            Шпаргалка: как открыть доступ к ссылке на диске за три клика
+            <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="guide-body">
+            <p><strong>Важно:</strong> не копируйте ссылку из верхней адресной строки браузера — по ней файл откроется только у вас. Делайте так:</p>
+            <ul>
+              <li><strong>Яндекс Диск:</strong> наведите на файл, нажмите кнопку <strong>«Поделиться»</strong> и скопируйте выданную ссылку (она выглядит как <code>disk.yandex.ru/i/...</code>).</li>
+              <li><strong>Google Диск:</strong> нажмите на файл правой кнопкой, выберите <strong>«Поделиться»</strong>, в пункте «Общий доступ» поменяйте «Доступ ограничен» на <strong>«Все, у кого есть ссылка»</strong> и нажмите <strong>«Копировать ссылку»</strong>.</li>
+              <li><strong>Проверка:</strong> вставьте ссылку в новое окно браузера в режиме инкогнито. Если файл открылся без входа в ваш аккаунт — всё сделано правильно.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="compare">
+        <div class="example example-bad">
+          <div class="example-label"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>Плохо — так я не смогу помочь</div>
+          <blockquote>«Привет, у меня проблема, не могу нормально подстричь ногти / комп тормозит / сломалась штука, помоги!»</blockquote>
+          <p>Непонятно, в чём суть, нет доступной ссылки на фото или видео и не указан контакт для ответа.</p>
+        </div>
+        <div class="example example-good">
+          <div class="example-label"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Хорошо — сразу по делу</div>
+          <blockquote>«Привет! Ноутбук Lenovo IdeaPad 3, Windows 10 — после обновления пропал звук и не подключается Wi-Fi. Перезагружал, не помогло. Фото и видео (доступ открыт, проверил): https://disk.yandex.ru/... Мой ТГ: @ivan_master»</blockquote>
+          <p>Есть устройство, симптомы, что уже пробовали, рабочая ссылка и контакт.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUEST BUILDER -->
+  <section id="request">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">Шаг 1 — Составление заявки</div>
+        <h2>Соберите заявку в один клик</h2>
+        <p class="section-sub">Заполните поля — справа сразу появится готовый текст. Скопируйте его и вставьте в сообщение к поддержке. Черновик сохраняется в вашем браузере.</p>
+      </div>
+
+      <div class="builder">
+        <form class="form" id="form" novalidate autocomplete="on">
+          <div class="progress-status" id="progress" role="status" aria-live="polite">
+            <span id="progressText">Заполнено обязательных полей: 0 из 3</span>
+          </div>
+
+          <div class="field" data-required>
+            <label for="fItem">Техника, ПК, программа или ситуация <span class="req">*</span></label>
+            <input class="input" type="text" id="fItem" name="item" placeholder="Например: Ноутбук Asus, ПК на Windows 10, инструмент или задача">
+            <div class="err">Укажите объект, устройство или тему.</div>
+          </div>
+
+          <div class="field" data-required>
+            <label for="fProblem">В чём суть проблемы или что нужно сделать <span class="req">*</span></label>
+            <textarea class="input" id="fProblem" name="problem" placeholder="Опишите простыми словами: что произошло, после чего началось, какой текст ошибки пишет..."></textarea>
+            <div class="err">Опишите задачу или проблему.</div>
+          </div>
+
+          <div class="field">
+            <label for="fTried">Что уже пробовали сделать <span class="opt">(необязательно)</span></label>
+            <input class="input" type="text" id="fTried" name="tried" placeholder="Например: перезагружал, менял кабель, проверял настройки">
+          </div>
+
+          <div class="field">
+            <label for="fCloud">Ссылка на фото, видео или картинки <span class="opt">(необязательно)</span></label>
+            <p class="hint">Загрузите файл на диск, <strong>обязательно откройте доступ</strong> и <strong>перед отправкой убедитесь, что ссылка реально открывается</strong>.</p>
+            <div class="cloud-links">
+              <a class="chip" href="https://disk.yandex.ru/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg>Яндекс Диск</a>
+              <a class="chip" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Google Диск</a>
+            </div>
+            <input class="input" type="url" id="fCloud" name="cloud" inputmode="url" placeholder="Вставьте проверенную ссылку с открытым доступом">
+          </div>
+
+          <div class="field">
+            <label for="fFormat">Какой формат помощи нужен <span class="opt">(необязательно)</span></label>
+            <select class="input" id="fFormat" name="format">
+              <option value="">— Выберите вариант —</option>
+              <option value="Подсказать решение / куда копать">Подсказать решение / куда копать</option>
+              <option value="Помочь с настройкой или поиском">Помочь с настройкой или поиском</option>
+              <option value="Попробовать восстановить / разобраться в проблеме">Попробовать восстановить / разобраться в проблеме</option>
+            </select>
+          </div>
+
+          <div class="field" data-required>
+            <label for="fContact">Ваш контакт для ответа <span class="req">*</span></label>
+            <input class="input" type="text" id="fContact" name="contact" placeholder="Например: ТГ @name или WhatsApp +79001234567">
+            <div class="err">Без контакта я не смогу вам ответить.</div>
+          </div>
+        </form>
+
+        <div class="ticket-wrap">
+          <div class="ticket" aria-live="polite">
+            <div class="ticket-head">
+              <div>Заявка<b>Текст для доната</b></div>
+              <span class="stamp">Приоритет</span>
+            </div>
+            <div class="preview empty" id="preview"></div>
+            <div class="ticket-meta">
+              <span class="counter" id="counter">Символов: <b>0</b> (ориентир до 300)</span>
+            </div>
+          </div>
+          <div class="ticket-actions">
+            <button type="button" class="btn btn-primary" id="copyBtn"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Скопировать заявку</span></button>
+            <button type="button" class="btn btn-ghost btn-icon" id="clearBtn" title="Очистить форму" aria-label="Очистить форму"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>
+          </div>
+          <div class="toast" id="toast" role="status">В DonationAlerts обычно лимит сообщения 300–500 символов.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAY -->
+  <section id="pay">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-label">Шаг 2 — Отправка обращения</div>
+        <h2>Отправьте поддержку и вставьте текст</h2>
+      </div>
+
+      <div class="pay">
+        <ol class="steps">
+          <li><span class="step-num" aria-hidden="true">1</span><span>Нажмите на кнопку удобного сервиса.</span></li>
+          <li><span class="step-num" aria-hidden="true">2</span><span>Укажите сумму поддержки <strong>от 100 рублей</strong>.</span></li>
+          <li><span class="step-num" aria-hidden="true">3</span><span>Вставьте скопированный текст в поле <strong>«Сообщение»</strong> и завершите перевод.</span></li>
+        </ol>
+
+        <div>
+          <div class="services">
+            <!-- ЗАМЕНИТЕ ВАШ_НИК на свой ник в DonationAlerts -->
+            <a href="https://www.donationalerts.com/r/ВАШ_НИК" class="service service-da" target="_blank" rel="noopener noreferrer" data-service>
+              <span class="service-logo" aria-hidden="true">DA</span>
+              <span class="service-text"><b>DonationAlerts</b><span>Перейти и отправить</span></span>
+              <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <!-- ЗАМЕНИТЕ ВАШ_НИК на свой ник в Boosty -->
+            <a href="https://boosty.to/ВАШ_НИК/donate" class="service service-boosty" target="_blank" rel="noopener noreferrer" data-service>
+              <span class="service-logo" aria-hidden="true">B</span>
+              <span class="service-text"><b>Boosty</b><span>Перейти и отправить</span></span>
+              <svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+          <p class="pay-note">Если заявка уже заполнена, текст скопируется автоматически при нажатии на кнопку сервиса.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Связь и помощь — техника, компьютеры и приоритетные обращения</span>
+    <a href="#top">Наверх</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var LIMIT_WARN = 300;
+  var LIMIT_MAX = 500;
+  var STORAGE_KEY = 'help-request-draft-v1';
+  var FONT_KEY = 'help-large-text-v1';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var fields = {
+    item: $('fItem'), problem: $('fProblem'), tried: $('fTried'),
+    cloud: $('fCloud'), format: $('fFormat'), contact: $('fContact')
+  };
+  var required = [
+    { el: fields.item, label: 'объект или тему' },
+    { el: fields.problem, label: 'суть проблемы' },
+    { el: fields.contact, label: 'контакт для ответа' }
+  ];
+  var preview = $('preview'), counter = $('counter');
+  var copyBtn = $('copyBtn'), clearBtn = $('clearBtn'), toast = $('toast');
+  var progress = $('progress'), progressText = $('progressText');
+  var fontToggle = $('fontToggle');
+  var TOAST_DEFAULT = toast.textContent;
+  var PLACEHOLDER = 'Привет! Объект или тема: ... Задача или проблема: ... Файл (доступ открыт и проверен): ссылка (если есть). Контакт: @ваш_ник';
+
+  function applyFontScale(enabled) {
+    document.documentElement.classList.toggle('large-text', enabled);
+    fontToggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    try { localStorage.setItem(FONT_KEY, enabled ? '1' : '0'); } catch (e) {}
+  }
+
+  try {
+    if (localStorage.getItem(FONT_KEY) === '1') applyFontScale(true);
+  } catch (e) {}
+
+  fontToggle.addEventListener('click', function () {
+    var next = !document.documentElement.classList.contains('large-text');
+    applyFontScale(next);
+  });
+
+  function val(el) { return el.value.trim(); }
+  function endDot(s) { return /[.!?…]$/.test(s) ? s : s + '.'; }
+
+  function buildMessage() {
+    var parts = ['Привет!'];
+    if (val(fields.item)) parts.push('Объект или тема: ' + endDot(val(fields.item)));
+    if (val(fields.problem)) parts.push('Задача или проблема: ' + endDot(val(fields.problem).replace(/\s+/g, ' ')));
+    if (val(fields.tried)) parts.push('Пробовал: ' + endDot(val(fields.tried)));
+    if (val(fields.cloud)) parts.push('Файл (доступ открыт и проверен): ' + val(fields.cloud));
+    if (val(fields.format)) parts.push('Формат: ' + endDot(val(fields.format)));
+    if (val(fields.contact)) parts.push('Контакт: ' + val(fields.contact));
+    return parts.length > 1 ? parts.join(' ') : '';
+  }
+
+  function render() {
+    var msg = buildMessage();
+    preview.textContent = msg || PLACEHOLDER;
+    preview.classList.toggle('empty', !msg);
+
+    var len = msg.length;
+    counter.innerHTML = 'Символов: <b>' + len + '</b> (ориентир до ' + LIMIT_WARN + ')';
+    counter.classList.toggle('warn', len > LIMIT_WARN && len <= LIMIT_MAX);
+    counter.classList.toggle('over', len > LIMIT_MAX);
+
+    var filled = required.filter(function (r) { return val(r.el); }).length;
+    progressText.textContent = filled === required.length
+      ? 'Все обязательные поля заполнены'
+      : 'Заполнено обязательных полей: ' + filled + ' из ' + required.length;
+    progress.classList.toggle('done', filled === required.length);
+
+    if (len > LIMIT_MAX) setToast('Текст длинный — сократите описание, иначе он может не влезть в сообщение.', 'bad');
+    else if (len > LIMIT_WARN) setToast('Больше 300 символов — проверьте лимит сообщения в выбранном сервисе.', '');
+    else if (!toastLocked) setToast(TOAST_DEFAULT, '');
+    return msg;
+  }
+
+  var toastLocked = false, toastTimer = null;
+  function setToast(text, kind) {
+    toast.textContent = text;
+    toast.className = 'toast' + (kind ? ' ' + kind : '');
+  }
+  function flashToast(text, kind) {
+    toastLocked = true;
+    setToast(text, kind);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastLocked = false; render(); }, 3500);
+  }
+
+  function save() {
+    try {
+      var data = {};
+      Object.keys(fields).forEach(function (k) { data[k] = fields[k].value; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      Object.keys(fields).forEach(function (k) { if (typeof data[k] === 'string') fields[k].value = data[k]; });
+    } catch (e) {}
+  }
+
+  function validate(focus) {
+    var firstBad = null;
+    required.forEach(function (r) {
+      var ok = !!val(r.el);
+      r.el.closest('.field').classList.toggle('invalid', !ok);
+      if (!ok && !firstBad) firstBad = r;
+    });
+    if (firstBad && focus) {
+      firstBad.el.focus({ preventScroll: true });
+      firstBad.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    return firstBad;
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    document.body.appendChild(area);
+    area.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  Object.keys(fields).forEach(function (k) {
+    var el = fields[k];
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', function () {
+      if (val(el)) el.closest('.field').classList.remove('invalid');
+      render(); save();
+    });
+  });
+
+  var btnLabel = copyBtn.querySelector('span');
+  var copyTimer = null;
+  copyBtn.addEventListener('click', async function () {
+    var bad = validate(true);
+    if (bad) { flashToast('Укажите ' + bad.label + '.', 'bad'); return; }
+    try {
+      var ok = await copyText(buildMessage());
+      if (!ok) throw new Error('copy failed');
+      copyBtn.classList.add('copied');
+      btnLabel.textContent = 'Скопировано!';
+      flashToast('Готово! Теперь перейдите к шагу 2 и вставьте текст в поле «Сообщение».', 'good');
+    } catch (e) {
+      flashToast('Не удалось скопировать — выделите текст в заявке вручную.', 'bad');
+    }
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () {
+      copyBtn.classList.remove('copied');
+      btnLabel.textContent = 'Скопировать заявку';
+    }, 3000);
+  });
+
+  clearBtn.addEventListener('click', function () {
+    if (!buildMessage()) return;
+    if (!confirm('Очистить все поля заявки?')) return;
+    Object.keys(fields).forEach(function (k) { fields[k].value = ''; });
+    document.querySelectorAll('.field.invalid').forEach(function (f) { f.classList.remove('invalid'); });
+    save(); render();
+    fields.item.focus();
+  });
+
+  document.querySelectorAll('[data-service]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (!validate(false)) copyText(buildMessage()).catch(function () {});
+      document.querySelectorAll('.field.invalid').forEach(function (f) { f.classList.remove('invalid'); });
+    });
+  });
+
+  var clock = $('clock');
+  function tick() {
+    var d = new Date();
+    clock.textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+  tick(); setInterval(tick, 15000);
+
+  load();
+  render();
+})();
+</script>
+</body>
+</html>
